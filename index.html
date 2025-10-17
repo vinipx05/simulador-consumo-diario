@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Economia de Água</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1582/1582023.png">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="hero">
+    <div class="navbar">
+      <div class="logo">Bluemind</div>
+      <nav>
+        <ul>
+          <li><a href="#simulador">Simulador</a></li>
+          <li><a href="#informaçoes">Informações</a></li>
+          <li><a href="#participantes">Devs</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hero-content">
+     <section id="simulador" class="simulador-section"></section>
+      <h1>Simulador de Consumo Diário de Água</h1>
+      <p>Descubra quanto você consome por dia e aprenda a economizar água!</p>
+    </div>
+
+  <!-- Seção do Simulador -->
+  
+    <div class="container">
+      <form id="simuladorForm">
+        <div class="form-group">
+          <label for="tempoBanho">Tempo de Banho (minutos/dia):</label>
+          <input type="number" id="tempoBanho" value="10" min="0" required>
+        </div>
+
+        <div class="form-group">
+          <label for="loucaVezes">Lavagem de Louça (vezes/dia):</label>
+          <input type="number" id="loucaVezes" value="2" min="0" required>
+        </div>
+
+        <div class="form-group">
+          <label for="descargaVezes">Descarga (vezes/dia):</label>
+          <input type="number" id="descargaVezes" value="5" min="0" required>
+        </div>
+
+        <div class="form-group">
+          <label for="roupaVezesSemana">Lavagem de Roupa (vezes/semana):</label>
+          <input type="number" id="roupaVezesSemana" value="2" min="0" required>
+        </div>
+
+        <div class="form-group">
+          <label for="outrosLitros">Outros Usos (Litros/dia):</label>
+          <input type="number" id="outrosLitros" value="0" min="0">
+        </div>
+
+        <button type="submit">Calcular Consumo Diário</button>
+      </form>
+
+      <div id="resultado" class="resultado">
+        <h2>Seu Consumo Estimado</h2>
+        <p id="consumoTotal"></p>
+
+        <div id="dicas">
+          <h3>Dicas para Reduzir o Consumo</h3>
+          <ul></ul>
+        </div>
+      </div>
+    </div>
+    </header>
+  <!-- info -->
+  <section id="informaçoes" class="informaçoes">
+    <h2>INFORMAÇÕES PARA REDUÇÃO DE CONSUMO</h2>
+    <div class="container">
+    <div class="card">
+      <div class="screen">
+         <img src="https://t3.ftcdn.net/jpg/02/21/44/04/360_F_221440473_eb88q7XntnbfQiDoC9ruXQapk41XtceO.jpg" alt="chuveiro" width="100">
+      </div>
+      <div class="base"><P>CHUVEIRO</P></div>
+ <p>Consumo: Um banho de ducha por 15 minutos com o registro meio 
+aberto gasta 135 litros (casa) ou 243 litros (apartamento), ou, no caso 
+do chuveiro elétrico, 45 litros em casa e 144 litros em apartamento.</p>
+ <p>
+Economia: Quem fecha o registro enquanto se ensaboa e diminui o 
+tempo de banho para 5 minutos consome 45 litros (casa) e 81 litros 
+(apartamento) ou 15 litros (casa) e 48 litros (apartamento), para 
+chuveiros elétricos. 
+</P>
+    </div>
+    <div class="card">
+      <div class="screen">
+         <img src="https://cdn-elgpe.nitrocdn.com/JndyqchlvcaskXXnCoylJqJJGureEUEn/assets/images/optimized/rev-7ead4f9/tritonpiscinas.com.br/wp-content/uploads/2018/10/benidorm-ambiente-albacete.jpg" alt="banheira" width="100">
+      </div>
+      <div class="base"> <p>BANHEIRA</p></div>
+      <p>Consumo: Como os modelos residenciais têm em média, de 150 a 200 
+litros, usá-la cheia e sem trocar a água equivale a um banho de 15 a 
+20 minutos num chuveiro de vazão média.</p>
+<p>Economia: Uma medida para economizar é enchê-la pela metade ou 
+menos e não trocar a água durante o banho.</p>
+    </div>
+    <div class="card">
+      <div class="screen">
+         <img src="https://img.freepik.com/fotos-gratis/configuracao-de-autocuidado-masculino-de-alto-angulo-ainda-vida_23-2150326551.jpg?semt=ais_hybrid&w=740&q=80" alt="pia" width="100">
+      </div>
+      <div class="base"> <p>PIA DO BANHEIRO</p></div>
+      <p>Consumo: Em média, os modelos sem controle tem vazão de 9 litros 
+por minuto, o que representa 12 litros por dia pra quem usa 4 vezes 
+por dia por 20 segundos.</p>
+<p> Economia: Escovar os dentes e fazer a barba com a torneira fechada 
+reduz o desperdício. Quem usa um tampão na pia na hora de fazer a 
+barba gasta apenas 2 litros. Instalar reguladores de vazão pode 
+reduzir o consumo de 6 litros para 8 litros por dia.</p>
+  </div>
+    <div class="card">
+      <div class="screen">  
+         <img src="https://tupan.ind.br/wp-content/uploads/2022/06/2022vaso-sanitario-branco.jpg" alt="vaso sanitario" width="100">
+      </div>
+      <div class="base"> <p>VASO SANITARIO</p></div>
+     <P>Consumo: Bacias antigas gastam 9 litros por acionamento, mas 
+podem consumir mais de 10 se a válvula estiver desregulada. </P> 
+<P>Economia: O vaso pode ser limpo com apenas 6 litros se a bacia for 
+trocada e a válvula regulada (ou trocada) para não gastar água à toa. 
+Depois do uso, pressione a válvula com menos força e não a utilize 
+para descartar lixo.</P>
+  </div>
+    <div class="card">
+      <div class="screen">
+         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_rc7K0wzzY7o1jWAChucHc_JfIto4ZuDC8mIDkSxjchSDPlLZg9MKPbLPz2qfzir-9Qs&usqp=CAU" alt="pia cozinha" width="100">
+      </div>
+      <div class="base"> <p>PIA DA COZINHA</p></div>
+      <p>Consumo: Lavar a louça com a torneira aberta consome 70 litros
+por dia, considerando 2 lavagens diárias de 15 minutos cada uma.</p>       
+<p>Economia: Usar a pia com a torneira fechada e deixar a louça de
+molho antes de lavar reduz o consumo para 20 litros por dia. Instalar
+reguladores de vazão pode ajudar a economizar ainda mais.</p>
+    </div>
+    <div class="card">
+      <div class="screen">
+         <img src="https://img.freepik.com/fotos-gratis/maquina-de-lavar-em-uma-lavanderia-minimalista_53876-145501.jpg" alt="lavadora de roupas" width="100">
+      </div>
+      <div class="base"> <p>LAVADORA DE ROUPAS</p></div>
+      <P>Consumo: Uma lavadora com capacidade para 44 utensílios e 40 
+talheres gasta 40 litros.</P>
+<P>Economia: Usar a máquina apenas quando estiver cheia reduz o
+consumo diário para 14 litros, considerando 1 ciclo de lavagem por
+semana.</P>
+    </div>
+    <div class="card">
+      <div class="screen">
+         <img src="https://img.freepik.com/fotos-gratis/homem-regando-as-plantas-no-jardim-homem-de-camisa-azul_1157-41444.jpg?semt=ais_hybrid&w=740&q=80" alt="mangueira" width="100">
+      </div>
+      <div class="base"> <p>MANGUEIRA</p></div>
+      <p>Consumo: São necessários 216 litros para lavar um carro e 279 para 
+molhar a calçada por 15 minutos. </p>
+<p>Economia: Com um balde gasta-se 40 litros na limpeza do carro, 
+varrer a calçada em vez de lavá-la não consome nada. No jardim, a 
+dica é molhar as plantas no início da manhã e no final da tarde para 
+evitar a evaporação intensa.</p>
+    </div>
+     <div class="card">
+      <div class="screen">
+         <img src="https://img.freepik.com/fotos-gratis/um-belo-hotel-de-luxo-com-piscina_74190-3842.jpg?semt=ais_hybrid&w=740&q=80" alt="piscina" width="100">
+      </div>
+      <div class="base"> <p>PISCINA</p></div>
+      <P>Consumo: Perde até 3.785 litros de água por mês em evaporação, o 
+que abastece uma família de quatro pessoas por cerca de um ano e 
+meio.</P>
+<p>Economia: Cobrir a piscina reduz a perda em 90%.</p>
+    </div>
+    </div>
+
+
+</section>
+  <!-- DEVS -->
+ <section id ="participantes" class="participantes">
+    <h2>DESENVOLVEDORES</h2>
+    <div class="cards">
+        <div class="card">
+            <div class="foto">
+              <img src="Luana.jpg" alt="luana">
+            </div>
+            <p>Luana de Melo</p>
+        </div>
+        <div class="card">
+            <div class="foto">
+              <img src="ana clara.jpg" alt="ana clara">
+            </div>
+            <p>Ana Clara</p>
+        </div>
+        <div class="card">
+            <div class="foto">
+              <img src="lohoane.jpg" alt="Lohoane Hapuque">
+            </div>
+            <p>Lohoane Hapuque</p>
+        </div>
+        <div class="card">
+            <div class="foto">
+              <img src="sanmella.png" alt="sanmella">
+            </div>
+            <p>Sanmella Victoria</p>
+        </div>
+        <div class="card">
+            <div class="foto">
+              <img src="Mayra.jpg" alt="mayra">
+            </div>
+            <p>Mayra Rosa</p>
+        </div>
+        <div class="card">
+            <div class="foto">
+              <img src="vinicius.jpg" alt="Vinicius">
+            </div>
+            <p>Vinicius Gabriel</p>
+        </div>
+    </div>
+</section>
+
+    
+
+  
+  <!-- Script -->
+  <script>
+    const CONSUMO = {
+      BANHO_MINUTO: 9,
+      LOUCA_VEZES: 70,
+      DESCARGA_VEZES: 10,
+      ROUPA_MAQUINA: 150
+    };
+
+    document.getElementById('simuladorForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const tempoBanho = parseFloat(document.getElementById('tempoBanho').value) || 0;
+      const loucaVezes = parseFloat(document.getElementById('loucaVezes').value) || 0;
+      const descargaVezes = parseFloat(document.getElementById('descargaVezes').value) || 0;
+      const roupaVezesSemana = parseFloat(document.getElementById('roupaVezesSemana').value) || 0;
+      const outrosLitros = parseFloat(document.getElementById('outrosLitros').value) || 0;
+
+      const consumoBanho = tempoBanho * CONSUMO.BANHO_MINUTO;
+      const consumoLouca = loucaVezes * CONSUMO.LOUCA_VEZES;
+      const consumoDescarga = descargaVezes * CONSUMO.DESCARGA_VEZES;
+      const consumoRoupa = (roupaVezesSemana * CONSUMO.ROUPA_MAQUINA) / 7;
+      const consumoOutros = outrosLitros;
+
+      const total = consumoBanho + consumoLouca + consumoDescarga + consumoRoupa + consumoOutros;
+      document.getElementById('consumoTotal').innerHTML =
+        `Seu consumo diário estimado é de <strong>${total.toFixed(2)} litros</strong>.`;
+
+      const dicas = gerarDicas(total, consumoBanho, consumoRoupa);
+      const dicasUl = document.querySelector('#dicas ul');
+      dicasUl.innerHTML = '';
+      dicas.forEach(d => {
+        const li = document.createElement('li');
+        li.textContent = d;
+        dicasUl.appendChild(li);
+      });
+
+      document.getElementById('resultado').style.display = 'block';
+    });
+
+    function gerarDicas(total, banho, roupa) {
+      const dicas = [];
+
+      if (total > 300) dicas.push('Seu consumo está alto. Reduza o tempo de banho e verifique vazamentos.');
+      else if (total > 150) dicas.push('Seu consumo é moderado. Continue buscando melhorias.');
+      else dicas.push('Parabéns! Seu consumo está excelente.');
+
+      if (banho > 90)
+        dicas.push(`O banho consome ${banho.toFixed(0)}L. Tente reduzir o tempo para 5 minutos.`);
+      else
+        dicas.push('Mantenha banhos curtos e feche o chuveiro ao se ensaboar.');
+
+      if (roupa * 7 > CONSUMO.ROUPA_MAQUINA * 3)
+        dicas.push('Lave roupas com máquina cheia para economizar água.');
+      else
+        dicas.push('Ótimo! Você já utiliza a máquina de forma eficiente.');
+
+      dicas.push('Feche a torneira ao escovar os dentes.');
+      dicas.push('Reaproveite a água da máquina de lavar para limpeza.');
+      dicas.push('Regue as plantas no início da manhã ou à noite.');
+
+      return dicas;
+    }
+  </script>
+
+</body>
+</html>
